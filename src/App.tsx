@@ -203,7 +203,12 @@ export default function App() {
                 <div><strong>{publicListings.length}</strong><span>alojamentos publicados</span></div>
                 <div><strong>{provinceCount}+</strong><span>províncias</span></div>
                 <div><strong>★ {avgRating}</strong><span>avaliação média</span></div>
-                <div><strong>15 min</strong><span>de hold garantido</span></div>
+              </div>
+              <div className="hero-cta-host">
+                <p className="hero-sub" style={{ marginBottom: 12 }}>Tens um espaço disponível? Publica o teu alojamento e começa a receber reservas.</p>
+                <button type="button" className="btn-primary btn-small" onClick={() => { if (!currentUser) { pendingReserve.current = null; setAuthOpen(true); } else { navigate('host'); } }}>
+                  Torna-te anfitrião
+                </button>
               </div>
             </div>
           </section>
@@ -273,7 +278,10 @@ export default function App() {
 
             {filtered.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-icon">🔎</div>
+                <svg className="empty-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
                 <h2>Nenhum alojamento com estes critérios</h2>
                 <p>Tenta outras datas, um preço máximo maior ou remove algumas comodidades.</p>
                 <button type="button" className="btn-primary" onClick={() => setFilters(defaultFilters())}>Limpar filtros</button>
@@ -340,7 +348,7 @@ export default function App() {
           <button type="button" onClick={() => navigate('host')}>Publicar o meu alojamento</button>
           <button type="button" onClick={() => navigate('host')}>Gerir calendário</button>
         </div>
-        <div className="footer-col">
+        <div className="footer-col footer-mvp">
           <strong>Nota MVP</strong>
           <p>Pagamentos 100% simulados nesta demonstração. Sem cobrança real nem documentos reais.</p>
         </div>
