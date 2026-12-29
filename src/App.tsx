@@ -169,7 +169,7 @@ export default function App() {
                   </select>
                 </label>
                 <label className="search-field">
-                  <span>Município</span>
+                  <span>{filters.province ? 'Município' : 'Província'}</span>
                   <select value={filters.municipality} onChange={(e) => setFilters({ ...filters, municipality: e.target.value })} disabled={!filters.province}>
                     <option value="">{filters.province ? 'Todos' : 'Escolhe a província'}</option>
                     {filters.province && (PROVINCES[filters.province] ?? []).map((m) => <option key={m} value={m}>{m}</option>)}
@@ -199,17 +199,19 @@ export default function App() {
                 ))}
               </div>
 
+              {publicListings.length > 0 && (
               <div className="hero-stats">
                 <div><strong>{publicListings.length}</strong><span>alojamentos publicados</span></div>
                 <div><strong>{provinceCount}+</strong><span>províncias</span></div>
                 <div><strong>★ {avgRating}</strong><span>avaliação média</span></div>
               </div>
-              <div className="hero-cta-host">
-                <p className="hero-sub" style={{ marginBottom: 12 }}>Tens um espaço disponível? Publica o teu alojamento e começa a receber reservas.</p>
-                <button type="button" className="btn-primary btn-small" onClick={() => { if (!currentUser) { pendingReserve.current = null; setAuthOpen(true); } else { navigate('host'); } }}>
-                  Torna-te anfitrião
-                </button>
-              </div>
+            )}
+            <div className="hero-cta-host">
+              <p className="hero-sub" style={{ marginBottom: 12 }}>Tens um espaço disponível? Publica o teu alojamento e começa a receber reservas.</p>
+              <button type="button" className="btn-primary btn-small" onClick={() => { if (!currentUser) { pendingReserve.current = null; setAuthOpen(true); } else { navigate('host'); } }}>
+                Torna-te anfitrião
+              </button>
+            </div>
             </div>
           </section>
 

@@ -41,14 +41,14 @@ export default function Header({ view, onNavigate, onOpenAuth }: Props) {
   return (
     <header className="app-header">
       <button type="button" className="logo" onClick={() => onNavigate('home')} aria-label="ONDJANGO — início">
-        <img src="/logo.jpg" alt="ONDJANGO" className="logo-img" />
+        <span className="logo-mark">O</span>
         <span className="logo-name">ONDJANGO<small>alojamentos em Angola</small></span>
       </button>
 
       <nav className="main-nav">
         <button type="button" className={view === 'home' ? 'nav-link active' : 'nav-link'} onClick={() => nav('home')}>Explorar</button>
         <button type="button" className={view === 'favorites' ? 'nav-link active' : 'nav-link'} onClick={() => nav('favorites')}>Favoritos</button>
-        <button type="button" className={view === 'trips' ? 'nav-link active' : 'nav-link'} onClick={() => nav('trips')}>As minhas reservas</button>
+        <button type="button" className={view === 'trips' ? 'nav-link active' : 'nav-link'} onClick={() => nav('trips')}>As tuas reservas</button>
         <button type="button" className={view === 'host' ? 'nav-link active' : 'nav-link'} onClick={() => nav('host')}>Anfitrião</button>
       </nav>
 
@@ -82,7 +82,7 @@ export default function Header({ view, onNavigate, onOpenAuth }: Props) {
             {menuOpen && (
               <div className="dropdown">
                 <p className="dropdown-title">{currentUser.name}<small>{currentUser.email}{currentUser.isAdmin ? ' · Admin' : currentUser.isHost ? ' · Anfitrião' : ''}</small></p>
-                <button type="button" onClick={() => nav('trips')}>As minhas reservas</button>
+                <button type="button" onClick={() => nav('trips')}>As tuas reservas</button>
                 <button type="button" onClick={() => nav('favorites')}>Favoritos</button>
                 <button type="button" onClick={() => nav('host')}>Painel de anfitrião</button>
                 <button type="button" className="danger" onClick={() => { logout(); setMenuOpen(false); toast('Sessão terminada.', 'info'); }}>Terminar sessão</button>
