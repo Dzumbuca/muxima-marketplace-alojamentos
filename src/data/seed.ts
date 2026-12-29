@@ -235,6 +235,39 @@ export function getSeedBlocks(): DateBlock[] {
   }));
 }
 
+export const SEED_BOOKINGS = [
+  {
+    id: 'seed-b1', listingId: 'l1', guestId: 'u_guest_demo', guestName: 'Ana Beatriz dos Santos',
+    hostId: 'u_host_demo', checkIn: addDays(todayISO(), -30), checkOut: addDays(todayISO(), -26),
+    guests: 2, nights: 4, breakdown: { nights: 4, nightlyTotal: 180000, extraGuestsTotal: 0, cleaningFee: 12000, lengthDiscount: 0, serviceFee: 19200, total: 211200 },
+    status: 'completed' as const, paymentMethod: 'Multicaixa Express', createdAt: addDays(todayISO(), -35),
+  },
+  {
+    id: 'seed-b2', listingId: 'l3', guestId: 'u_guest_demo', guestName: 'Ana Beatriz dos Santos',
+    hostId: 'u_host_demo', checkIn: addDays(todayISO(), 5), checkOut: addDays(todayISO(), 8),
+    guests: 1, nights: 3, breakdown: { nights: 3, nightlyTotal: 84000, extraGuestsTotal: 0, cleaningFee: 8000, lengthDiscount: 0, serviceFee: 9200, total: 101200 },
+    status: 'confirmed' as const, paymentMethod: 'Referência bancária', createdAt: addDays(todayISO(), -2),
+  },
+  {
+    id: 'seed-b3', listingId: 'l5', guestId: 'u_guest_demo', guestName: 'Ana Beatriz dos Santos',
+    hostId: 'u_host2', checkIn: addDays(todayISO(), 12), checkOut: addDays(todayISO(), 16),
+    guests: 3, nights: 4, breakdown: { nights: 4, nightlyTotal: 208000, extraGuestsTotal: 27000, cleaningFee: 14000, lengthDiscount: 0, serviceFee: 24900, total: 273900 },
+    status: 'pending_payment' as const, holdExpiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(), createdAt: todayISO(),
+  },
+];
+
+export const SEED_NOTIFICATIONS = [
+  { id: 'n1', userId: 'u_guest_demo', text: 'Pagamento confirmado. A tua reserva está confirmada — o endereço exacto já está disponível nas tuas reservas.', createdAt: addDays(todayISO(), -2), read: true, kind: 'payment_confirmed' },
+  { id: 'n2', userId: 'u_guest_demo', text: 'A reserva de Ana Beatriz dos Santos foi concluída. As datas foram libertadas.', createdAt: addDays(todayISO(), -26), read: true, kind: 'booking_cancelled' },
+  { id: 'n3', userId: 'u_host_demo', text: 'Nova reserva confirmada: Ana Beatriz dos Santos paga 101200 Kz. Vê os detalhes no painel de anfitrião.', createdAt: addDays(todayISO(), -2), read: false, kind: 'booking_confirmed' },
+  { id: 'n4', userId: 'u_admin', text: 'Novo anúncio pendente de moderação: Apartamento luminoso na Maianga.', createdAt: addDays(todayISO(), -1), read: false, kind: 'moderation_pending' },
+];
+
+export const SEED_FAVORITES = [
+  { userId: 'u_guest_demo', listingId: 'l1' },
+  { userId: 'u_guest_demo', listingId: 'l5' },
+  { userId: 'u_guest_demo', listingId: 'l11' },
+];
 export const PHOTO_PRESETS: string[] = [
   img('1522708323590-d24dbb6b0267'), img('1560448204-e02f11c3d0e2'), img('1502672260266-1c1ef2d93688'),
   img('1493809842364-78817add7ffb'), img('1600585154340-be6161a56a0c'), img('1512917774080-9991f1c4c750'),

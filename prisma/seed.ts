@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import { SEED_LISTINGS, SEED_REVIEWS, SEED_USERS, getSeedBlocks } from '../src/data/seed';
+import { SEED_LISTINGS, SEED_REVIEWS, SEED_USERS, getSeedBlocks, SEED_BOOKINGS, SEED_NOTIFICATIONS, SEED_FAVORITES } from '../src/data/seed';
 
 const prisma = new PrismaClient();
 
@@ -79,6 +79,42 @@ async function main() {
     });
   }
 
+  for (const b of SEED_BOOKINGS) {
+    await prisma.booking.create({
+      data: {
+        id: b.id,
+        listingId: b.listingId,
+        guestId: b.guestId,
+        guestName: b.guestName,
+        hostId: b.hostId,
+        checkIn: utcDate(b.checkIn),
+        checkOut: utcDate(b.checkOut),
+        guests: b.guests,
+        nights: b.nights,
+        breakdown: b.breakdown as any,
+        status: b.status,
+        paymentMethod: b.paymentMethod ?? null,
+        holdExpiresAt: b.holdExpiresAt ? new Date(b.holdExpiresAt) : null,
+        createdAt: new Date(b.createdAt),
+      },
+    });
+    if (b.status === 'confirmed' || b.status === 'completed') {
+      await prisma.calendarClaim.create({
+        data: { listingId: b.listingId, bookingId: b.id, kind: 'booking', start: utcDate(b.checkIn), end: utcDate(b.checkOut), active: true },
+      });
+    }
+  }
+
+  for (const n of SEED_NOTIFICATIONS) {
+    await prisma.notification.create({
+      data: { id: n.id, userId: n.userId, text: n.text, kind: n.kind, read: n.read, createdAt: new Date(n.createdAt) },
+    });
+  }
+
+  for (const f of SEED_FAVORITES) {
+    await prisma.favorite.create({ data: { userId: f.userId, listingId: f.listingId } });
+  }
+
   for (const b of getSeedBlocks()) {
     const start = utcDate(b.start);
     const end = utcDate(b.end);
@@ -91,7 +127,7 @@ async function main() {
   }
 
   console.log(
-    `Seed concluído: ${SEED_USERS.length} utilizadores, ${SEED_LISTINGS.length} anúncios, ${SEED_REVIEWS.length} avaliações, ${getSeedBlocks().length} bloqueios.`,
+    `Seed concluído: ${SEED_USERS.length} utilizadores, ${SEED_LISTINGS.length} anúncios, ${SEED_REVIEWS.length} avaliações, ${getSeedBlocks().length} bloqueios, ${SEED_BOOKINGS.length} reservas, ${SEED_NOTIFICATIONS.length} notificações, ${SEED_FAVORITES.length} favoritos.`,
   );
 }
 
