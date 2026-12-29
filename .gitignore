@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Tests and coverage
+coverage/
+playwright-report/
+test-results/
+
+# Local environment files; keep only the documented example
+.env
+.env.*
+!.env.example
+
+# Deployment and local tooling
+.vercel/
+.turbo/
+.cache/
+
+# Logs and diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/

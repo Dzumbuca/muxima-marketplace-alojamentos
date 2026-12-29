@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  isHost       Boolean  @default(false)
+  isAdmin      Boolean  @default(false)
+  legalName    String?
+  hostSince    String?
+  createdAt    DateTime @default(now())
+
+  sessions       Session[]
+  listings       Listing[]
+  bookingsAsGuest Booking[] @relation("GuestBookings")
+  bookingsAsHost  Booking[] @relation("HostBookings")
+  reviews        Review[]
+  favorites      Favorite[]
+  notifications  Notification[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Listing {
+  id             String   @id @default(cuid())
+  title          String
+  type           String
+  province       String
+  municipality   String
+  zone           String
+  exactAddress   String
+  pricePerNight  Int
+  cleaningFee    Int      @default(0)
+  extraGuestFee  Int      @default(0)
+  includedGuests Int      @default(1)
+  maxGuests      Int
+  bedrooms       Int      @default(0)
+  bathrooms      Int      @default(1)
+  amenities      String[] @default([])
+  photos         String[] @default([])
+  description    String
+  checkInTime    String   @default("14:00")
+  checkOutTime   String   @default("11:00")
+  minNights      Int      @default(1)
+  maxNights      Int      @default(30)
+  hostId         String
+  host           User     @relation(fields: [hostId], references: [id])
+  hostName       String
+  hostSince      Int
+  rating         Float    @default(0)
+  reviewsCount   Int      @default(0)
+  status         String   @default("pending")
+  featured       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  bookings  Booking[]
+  reviews   Review[]
+  blocks    DateBlock[]
+  claims    CalendarClaim[]
+  favorites Favorite[]
+
+  @@index([status, province])
+}
+
+model Booking {
+  id             String    @id @default(cuid())
+  listingId      String
+  listing        Listing   @relation(fields: [listingId], references: [id])
+  guestId        String
+  guest          User      @relation("GuestBookings", fields: [guestId], references: [id])
+  guestName      String
+  hostId         String
+  host           User      @relation("HostBookings", fields: [hostId], references: [id])
+  checkIn        DateTime  @db.Date
+  checkOut       DateTime  @db.Date
+  guests         Int
+  nights         Int
+  breakdown      Json
+  status         String    @default("pending_payment")
+  paymentMethod  String?
+  providerPaymentId String?
+  providerReference String?
+  holdExpiresAt  DateTime?
+  cancelReason   String?
+  createdAt      DateTime  @default(now())
+
+  claims CalendarClaim[]
+
+  @@index([guestId])
+  @@index([hostId])
+  @@index([listingId])
+}
+
+model DateBlock {
+  id        String   @id @default(cuid())
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  start     DateTime @db.Date
+  end       DateTime @db.Date
+  reason    String
+  createdAt DateTime @default(now())
+
+  claims CalendarClaim[]
+
+  @@index([listingId])
+}
+
+/// Claims (holds, reservas confirmadas e bloqueios) com exclusion constraint
+/// GiST aplicada por prisma/sql/constraint.sql — impede sobreposição por anúncio.
+model CalendarClaim {
+  id        String   @id @default(cuid())
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  bookingId String?
+  booking   Booking? @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  blockId   String?
+  block     DateBlock? @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  kind      String
+  start     DateTime @db.Date
+  end       DateTime @db.Date
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([listingId, active])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  listingId  String
+  listing    Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  bookingId  String?  @unique
+  authorId   String?
+  author     User?    @relation(fields: [authorId], references: [id])
+  authorName String
+  rating     Int
+  comment    String
+  createdAt  DateTime @default(now())
+
+  @@index([listingId])
+}
+
+model Favorite {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, listingId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  text      String
+  kind      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Eventos de webhook de pagamento, deduplicados por (provider, eventId).
+/// Cada evento é processado no máximo uma vez (idempotência).
+model PaymentEvent {
+  id          String    @id @default(cuid())
+  provider    String
+  eventId     String
+  type        String
+  status      String    @default("received")
+  payload     Json
+  bookingId   String?
+  processedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@unique([provider, eventId])
+  @@index([provider, status])
+}
