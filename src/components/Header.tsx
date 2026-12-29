@@ -41,7 +41,7 @@ export default function Header({ view, onNavigate, onOpenAuth }: Props) {
   return (
     <header className="app-header">
       <button type="button" className="logo" onClick={() => onNavigate('home')} aria-label="ONDJANGO — início">
-        <span className="logo-mark">M</span>
+        <img src="/logo.jpg" alt="ONDJANGO" className="logo-img" />
         <span className="logo-name">ONDJANGO<small>alojamentos em Angola</small></span>
       </button>
 
