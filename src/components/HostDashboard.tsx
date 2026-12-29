@@ -58,6 +58,7 @@ export default function HostDashboard({ onOpenListing }: { onOpenListing: (id: s
 
   async function submitListing(e: React.FormEvent) {
     e.preventDefault();
+    if (!currentUser) return;
     if (f.title.trim().length < 8) { toast('Dá um título claro ao anúncio (mín. 8 caracteres).', 'err'); return; }
     if (f.pricePerNight < 5000) { toast('Preço por noite demasiado baixo (mínimo demonstrativo 5.000 Kz).', 'err'); return; }
     if (!f.exactAddress.trim()) { toast('Indica a morada exacta (fica privada — só partilhamos após reserva confirmada).', 'err'); return; }
