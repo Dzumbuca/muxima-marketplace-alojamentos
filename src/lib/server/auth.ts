@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import type { User as PrismaUser } from '@prisma/client';
 import { prisma } from './prisma';
 
-export const SESSION_COOKIE = 'muxima_session';
+export const SESSION_COOKIE = 'ondjango_session';
 const SESSION_DAYS = 30;
 
 export interface SessionUser {

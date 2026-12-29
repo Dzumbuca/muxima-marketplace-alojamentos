@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import '../src/styles.css';
 
 export const metadata: Metadata = {
-  title: 'Muxima · Alojamentos em Angola',
-  description: 'Muxima — marketplace de alojamentos em Angola. Pesquise, compare e reserve com segurança.',
+  title: 'ONDJANGO · Alojamentos em Angola',
+  description: 'ONDJANGO — marketplace de alojamentos em Angola. Pesquise, compare e reserve com segurança.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

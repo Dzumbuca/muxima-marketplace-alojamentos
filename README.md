@@ -1,4 +1,4 @@
-# Muxima — Marketplace de alojamentos em Angola
+# ONDJANGO — Marketplace de alojamentos em Angola
 
 Aplicação web (Next.js App Router + PostgreSQL + Prisma) para pesquisa, reserva e gestão de
 alojamentos em Angola.
@@ -61,7 +61,7 @@ npm run db:constraint && npm run db:reset && npm run db:constraint
 |---|---|---|
 | Hóspede | `hospede@demo.ao` | `demo123` |
 | Anfitrião | `anfitriao@demo.ao` | `demo123` |
-| Admin | `admin@muxima.ao` | `demo123` |
+| Admin | `admin@ondjango.ao` | `demo123` |
 
 As palavras-passe do seed são guardadas como hash bcrypt (nunca em texto simples).
 

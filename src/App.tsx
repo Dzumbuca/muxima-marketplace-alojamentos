@@ -326,7 +326,7 @@ export default function App() {
 
       <footer className="app-footer">
         <div className="footer-col">
-          <strong className="logo-name">Muxima</strong>
+          <strong className="logo-name">ONDJANGO</strong>
           <p>Marketplace de alojamentos em Angola — hóspedes encontram casas verificadas; anfitriões publicam com apoio da plataforma.</p>
         </div>
         <div className="footer-col">
@@ -511,7 +511,7 @@ function DetailView({ listing, initial, onBack, onNeedAuth, onReserve }: {
                 {breakdown.extraGuestsTotal > 0 && <div><span>Hóspedes extra ({guests - listing.includedGuests} × {formatAOA(listing.extraGuestFee)})</span><span>{formatAOA(breakdown.extraGuestsTotal)}</span></div>}
                 <div><span>Taxa de limpeza</span><span>{formatAOA(breakdown.cleaningFee)}</span></div>
                 {breakdown.lengthDiscount > 0 && <div className="discount-line"><span>Desconto estadia longa 7+ noites</span><span>− {formatAOA(breakdown.lengthDiscount)}</span></div>}
-                <div><span>Taxa de serviço Muxima</span><span>{formatAOA(breakdown.serviceFee)}</span></div>
+                <div><span>Taxa de serviço ONDJANGO</span><span>{formatAOA(breakdown.serviceFee)}</span></div>
                 <div className="total-line"><span>Total</span><span>{formatAOA(breakdown.total)}</span></div>
               </div>
               {breakdown.lengthDiscount === 0 && nights >= 3 && <p className="discount-hint">💡 Fica 7+ noites e poupa 10% nas noites.</p>}

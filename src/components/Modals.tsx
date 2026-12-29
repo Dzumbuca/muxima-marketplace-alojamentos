@@ -20,7 +20,7 @@ export function AuthModal({ open, onClose, onSuccess }: { open: boolean; onClose
   function finish(err: string | null) {
     if (err) { setError(err); return; }
     setError('');
-    toast('Bem-vindo/a à Muxima!');
+    toast('Bem-vindo/a à ONDJANGO!');
     onClose();
     onSuccess?.();
   }
@@ -43,7 +43,7 @@ export function AuthModal({ open, onClose, onSuccess }: { open: boolean; onClose
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Entrar na Muxima">
+      <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Entrar na ONDJANGO">
         <button type="button" className="modal-close" onClick={onClose} aria-label="Fechar">×</button>
         <h2 className="modal-title">{tab === 'login' ? 'Bem-vindo de volta' : 'Criar conta grátis'}</h2>
         <p className="modal-sub">Reserva em Angola com confirmação imediata após pagamento verificado.</p>
@@ -71,7 +71,7 @@ export function AuthModal({ open, onClose, onSuccess }: { open: boolean; onClose
           <div className="demo-btns">
             <button type="button" onClick={() => demo('hospede@demo.ao')}>Hóspede demo</button>
             <button type="button" onClick={() => demo('anfitriao@demo.ao')}>Anfitrião demo</button>
-            <button type="button" onClick={() => demo('admin@muxima.ao')}>Admin demo</button>
+            <button type="button" onClick={() => demo('admin@ondjango.ao')}>Admin demo</button>
           </div>
           <small>Password de todas: <code>demo123</code></small>
         </div>
@@ -152,7 +152,7 @@ export function PaymentModal({ booking, listing, onClose, onPaid }: {
               {booking.breakdown.extraGuestsTotal > 0 && <div><span>Hóspedes extra</span><span>{formatAOA(booking.breakdown.extraGuestsTotal)}</span></div>}
               <div><span>Limpeza</span><span>{formatAOA(booking.breakdown.cleaningFee)}</span></div>
               {booking.breakdown.lengthDiscount > 0 && <div className="discount-line"><span>Desconto estadia longa (7+ noites)</span><span>− {formatAOA(booking.breakdown.lengthDiscount)}</span></div>}
-              <div><span>Taxa de serviço Muxima</span><span>{formatAOA(booking.breakdown.serviceFee)}</span></div>
+              <div><span>Taxa de serviço ONDJANGO</span><span>{formatAOA(booking.breakdown.serviceFee)}</span></div>
               <div className="total-line"><span>Total a pagar</span><span>{formatAOA(booking.breakdown.total)}</span></div>
             </div>
             <div className="methods">

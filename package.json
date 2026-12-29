@@ -1,9 +1,9 @@
 {
-  "name": "muxima-marketplace-alojamentos",
+  "name": "ondjango-marketplace-alojamentos",
   "private": true,
   "version": "0.2.0",
   "type": "module",
-  "description": "Muxima — Marketplace de alojamentos em Angola (Next.js + PostgreSQL)",
+  "description": "ONDJANGO — Marketplace de alojamentos em Angola (Next.js + PostgreSQL)",
   "author": "Black Machine <116567369+Bl4ck-Machine@users.noreply.github.com>",
   "scripts": {
     "dev": "next dev",

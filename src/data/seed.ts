@@ -31,7 +31,7 @@ export const SEED_USERS: User[] = [
     legalName: 'Carlos Manuel Ferreira', hostSince: '2023',
   },
   {
-    id: 'u_admin', name: 'Administração Muxima', email: 'admin@muxima.ao',
+    id: 'u_admin', name: 'Administração ONDJANGO', email: 'admin@ondjango.ao',
     password: 'demo123', isHost: false, isAdmin: true,
   },
   {

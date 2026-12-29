@@ -40,9 +40,9 @@ export default function Header({ view, onNavigate, onOpenAuth }: Props) {
 
   return (
     <header className="app-header">
-      <button type="button" className="logo" onClick={() => onNavigate('home')} aria-label="Muxima — início">
+      <button type="button" className="logo" onClick={() => onNavigate('home')} aria-label="ONDJANGO — início">
         <span className="logo-mark">M</span>
-        <span className="logo-name">Muxima<small>alojamentos em Angola</small></span>
+        <span className="logo-name">ONDJANGO<small>alojamentos em Angola</small></span>
       </button>
 
       <nav className="main-nav">
