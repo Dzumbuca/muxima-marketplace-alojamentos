@@ -45,7 +45,11 @@ export default function Header({ view, onNavigate, onOpenAuth }: Props) {
         <span className="logo-name">ONDJANGO<small>alojamentos em Angola</small></span>
       </button>
 
-      <nav className="main-nav">
+      <button type="button" className="icon-btn hamburger" onClick={() => setMenuOpen((o) => !o)} aria-label="Abrir menu">
+        ☰
+      </button>
+
+      <nav className={`main-nav ${menuOpen ? 'open' : ''}`}>
         <button type="button" className={view === 'home' ? 'nav-link active' : 'nav-link'} onClick={() => nav('home')}>Explorar</button>
         <button type="button" className={view === 'favorites' ? 'nav-link active' : 'nav-link'} onClick={() => nav('favorites')}>Favoritos</button>
         <button type="button" className={view === 'trips' ? 'nav-link active' : 'nav-link'} onClick={() => nav('trips')}>As tuas reservas</button>
